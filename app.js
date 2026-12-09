@@ -4,7 +4,7 @@
   2) Chạy supabase.sql trong SQL Editor.
   3) Điền URL và anon key bên dưới.
 */
-const SUPABASE_URL = "https://yirmbmmqogcvwqgghabq.supabase.co/rest/v1/";
+const SUPABASE_URL = "https://yirmbmmqogcvwqgghabq.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_ePh_Dxgk0ny7BKIson6RWQ_nvJ3Qr76";
 const SITE_URL = window.location.origin + window.location.pathname;
 const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("PASTE_") && !SUPABASE_ANON_KEY.includes("PASTE_");
