@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07130d">
+  <title>LinkTTBNO1 — Rút gọn link</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="ambient"></div>
+  <header class="topbar wrap">
+    <a class="brand" href="./"><span class="brand-mark">L</span><span>Link<span class="green">TTBNO1</span></span></a>
+    <nav>
+      <a href="#features">Tính năng</a>
+      <a href="#dashboard">Dashboard</a>
+      <button id="authButton" class="btn btn-ghost">Đăng nhập</button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow"><span class="dot"></span> LINK SHORTENER PLATFORM</div>
+      <h1>Rút gọn link.<br><span class="green">Quản lý dễ dàng.</span></h1>
+      <p class="sub">Tạo đường dẫn ngắn, theo dõi lượt truy cập và quản lý các chiến dịch chia sẻ trong một nơi.</p>
+      <div class="glass create-card">
+        <label for="destination">Đường dẫn gốc</label>
+        <div class="input-row">
+          <input id="destination" type="url" placeholder="https://example.com/bai-viet" autocomplete="url">
+          <button id="createButton" class="btn btn-primary">Tạo link <span>↗</span></button>
+        </div>
+        <p class="hint">Chỉ tạo link tới nội dung hợp pháp, an toàn và bạn có quyền chia sẻ.</p>
+        <div id="createMessage" class="message" aria-live="polite"></div>
+      </div>
+      <div class="hero-stats">
+        <div><b>01</b><span>Tạo link nhanh</span></div>
+        <div><b>02</b><span>Thống kê lượt nhấp</span></div>
+        <div><b>03</b><span>Quản lý tập trung</span></div>
+      </div>
+    </section>
+
+    <section id="features" class="feature-grid">
+      <article class="glass feature"><div class="feature-icon">↗</div><h3>Link ngắn gọn</h3><p>Tạo mã link dễ nhớ để chia sẻ trên mạng xã hội, website hoặc cộng đồng.</p></article>
+      <article class="glass feature"><div class="feature-icon">▥</div><h3>Thống kê cơ bản</h3><p>Theo dõi tổng lượt nhấp được ghi nhận cho từng link của bạn.</p></article>
+      <article class="glass feature"><div class="feature-icon">⌘</div><h3>Dashboard</h3><p>Quản lý link đã tạo và sao chép nhanh đường dẫn rút gọn.</p></article>
+    </section>
+
+    <section id="dashboard" class="dashboard-section">
+      <div class="section-heading">
+        <div><div class="eyebrow">YOUR WORKSPACE</div><h2>Dashboard</h2></div>
+        <span id="userLabel" class="user-label">Chưa đăng nhập</span>
+      </div>
+      <div class="metric-grid">
+        <div class="glass metric"><span>Tổng link</span><b id="totalLinks">—</b></div>
+        <div class="glass metric"><span>Tổng lượt nhấp</span><b id="totalClicks">—</b></div>
+      </div>
+      <div class="glass table-card">
+        <div class="table-head"><h3>Link của bạn</h3><button id="refreshButton" class="btn btn-small btn-ghost">Làm mới</button></div>
+        <div id="linksList" class="empty-state">Đăng nhập để xem các link của bạn.</div>
+      </div>
+    </section>
+
+    <footer><b>LinkTTBNO1</b><span>© 2026 · Công cụ rút gọn link</span></footer>
+  </main>
+
+  <dialog id="authDialog" class="modal">
+    <form method="dialog" class="modal-close"><button aria-label="Đóng">×</button></form>
+    <div class="eyebrow">ACCOUNT</div>
+    <h2 id="authTitle">Đăng nhập</h2>
+    <p class="modal-sub">Dùng email để truy cập dashboard của bạn.</p>
+    <label for="email">Email</label><input id="email" type="email" placeholder="ban@email.com">
+    <label for="password">Mật khẩu</label><input id="password" type="password" placeholder="Tối thiểu 6 ký tự">
+    <button id="submitAuth" class="btn btn-primary full">Đăng nhập</button>
+    <button id="toggleAuth" class="text-button">Chưa có tài khoản? Đăng ký</button>
+    <div id="authMessage" class="message" aria-live="polite"></div>
+  </dialog>
+
+  <dialog id="resultDialog" class="modal">
+    <form method="dialog" class="modal-close"><button aria-label="Đóng">×</button></form>
+    <div class="eyebrow">LINK CREATED</div><h2>Link đã sẵn sàng</h2>
+    <p class="modal-sub">Chia sẻ đường dẫn bên dưới.</p>
+    <div class="copy-box"><span id="createdUrl"></span><button id="copyCreated" class="btn btn-primary btn-small">Sao chép</button></div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
