@@ -27,8 +27,8 @@
       <div class="glass create-card">
         <label for="destination">Đường dẫn gốc</label>
         <div class="input-row">
-          <input id="destination" type="url" placeholder="https://example.com/bai-viet" autocomplete="url">
-          <button id="createButton" class="btn btn-primary">Tạo link <span>↗</span></button>
+          <input id="destinationInput" type="url" placeholder="https://example.com/bai-viet" autocomplete="url">
+          <button id="createLinkBtn" class="btn btn-primary">Tạo link <span>↗</span></button>
         </div>
         <p class="hint">Chỉ tạo link tới nội dung hợp pháp, an toàn và bạn có quyền chia sẻ.</p>
         <div id="createMessage" class="message" aria-live="polite"></div>
@@ -69,10 +69,10 @@
     <div class="eyebrow">ACCOUNT</div>
     <h2 id="authTitle">Đăng nhập</h2>
     <p class="modal-sub">Dùng email để truy cập dashboard của bạn.</p>
-    <label for="email">Email</label><input id="email" type="email" placeholder="ban@email.com">
-    <label for="password">Mật khẩu</label><input id="password" type="password" placeholder="Tối thiểu 6 ký tự">
-    <button id="submitAuth" class="btn btn-primary full">Đăng nhập</button>
-    <button id="toggleAuth" class="text-button">Chưa có tài khoản? Đăng ký</button>
+    <label for="email">Email</label><input id="emailInput" type="email" placeholder="ban@email.com">
+    <label for="password">Mật khẩu</label><input id="passwordInput" type="password" placeholder="Tối thiểu 6 ký tự">
+    <button id="loginBtn" class="btn btn-primary" type="button">Đăng nhập</button>
+    <button id="registerBtn" class="text-button" type="button">Đăng ký</button>
     <div id="authMessage" class="message" aria-live="polite"></div>
   </dialog>
 
